@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-brand-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 3px solid #FFD000; outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: #FFD000; color: #252525; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-red { @apply btn bg-brand-red text-white shadow-lift hover:bg-[#bf141a] active:translate-y-px; }
+  .btn-yellow { @apply btn bg-brand-yellow text-brand-ink shadow-gold hover:bg-[#ffdb33] active:translate-y-px; }
+  .btn-ghost { @apply btn border border-white/30 bg-white/10 backdrop-blur hover:bg-white/20; }
+  .btn-outline { @apply btn border-2 border-brand-red text-brand-red hover:bg-brand-red hover:text-white; }
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-brand-ink/80; }
+  .field { @apply w-full rounded-xl border border-brand-ink/15 bg-white px-4 py-3 text-base text-brand-ink outline-none transition placeholder:text-brand-ink/35 focus:border-brand-red focus:ring-4 focus:ring-brand-red/10; }
+  .field-error { @apply mt-1 text-xs font-semibold text-brand-red; }
+  .card { @apply rounded-3xl border border-brand-ink/[0.06] bg-white shadow-card; }
+  .glass { @apply border border-white/25 bg-white/10 backdrop-blur-xl; }
+  .vel-pattern {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 208, 0, .22) 1.2px, transparent 0);
+    background-size: 22px 22px;
+  }
+  .gold-text { background: linear-gradient(100deg, #FFE36A 0%, #FFD000 35%, #E5AE19 70%, #FFE9A0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .range { @apply h-2 w-full cursor-pointer appearance-none rounded-full bg-brand-ink/10 accent-brand-red; }
+}
+
+/* Numbers are typed by hand: no up / down arrows inside the box */
+input[type='number'] { appearance: textfield; -moz-appearance: textfield; }
+input[type='number']::-webkit-inner-spin-button, input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.leaflet-container { font-family: 'Inter Variable', Inter, system-ui, sans-serif; border-radius: 1.5rem; }

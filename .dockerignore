@@ -1,0 +1,9 @@
+# Build context for deploy/Dockerfile.web (docker-compose.yml "web" service).
+# Without this, `COPY customer-web/ ./` would overwrite the image's Linux node_modules
+# with the host's (e.g. Windows) node_modules and break native tools such as esbuild/rollup.
+**/node_modules
+**/dist
+**/.env
+**/*.tsbuildinfo
+backend/uploads
+docs/screenshots

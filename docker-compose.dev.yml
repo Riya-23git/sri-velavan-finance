@@ -1,0 +1,33 @@
+# Local development database only (PostgreSQL 16 in Docker).
+# The API and both front-ends run on the host with `npm run dev:*`.
+#
+#   docker compose -f docker-compose.dev.yml up -d
+#
+# Host port 5433 is used so it does not clash with a locally installed PostgreSQL on 5432.
+# Override with:  DEV_DB_PORT=5434 docker compose -f docker-compose.dev.yml up -d
+# Two databases are created on first start: sri_velavan (app) and sri_velavan_test (npm test).
+name: sri-velavan-dev
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: svf-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sri_velavan
+      POSTGRES_USER: svf
+      POSTGRES_PASSWORD: ${DEV_DB_PASSWORD:-svf_dev_pass}
+      TZ: Asia/Kolkata
+    ports:
+      - "127.0.0.1:${DEV_DB_PORT:-5433}:5432"
+    volumes:
+      - svf_pgdata_dev:/var/lib/postgresql/data
+      - ./deploy/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svf -d sri_velavan"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  svf_pgdata_dev:

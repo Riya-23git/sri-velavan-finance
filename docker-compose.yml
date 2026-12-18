@@ -1,0 +1,36 @@
+# Production-like stack: PostgreSQL + API + Nginx (both front-ends)
+# 1. cp backend/.env.example .env  and edit secrets (see docs/DEPLOYMENT.md)
+# 2. docker compose up -d --build
+# 3. docker compose exec api node dist/db/seed.js   (first time only – sample data + admin user)
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sri_velavan
+      POSTGRES_USER: svf
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-db-password}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U svf -d sri_velavan"], interval: 5s, retries: 10 }
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://svf:${POSTGRES_PASSWORD:-change-me-db-password}@db:5432/sri_velavan
+      TRUST_PROXY: "true"
+      UPLOAD_DIR: /app/uploads
+    volumes: [uploads:/app/uploads]
+    depends_on: { db: { condition: service_healthy } }
+
+  web:
+    build: { context: ., dockerfile: deploy/Dockerfile.web }
+    restart: unless-stopped
+    ports: ["80:80"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  uploads:
